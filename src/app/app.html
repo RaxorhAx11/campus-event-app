@@ -1,0 +1,28 @@
+<div class="app-container">
+  <!-- Navigation Header -->
+  <mat-toolbar color="primary" class="app-header">
+    <a mat-button routerLink="/events" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+      <mat-icon>event</mat-icon>
+      Campus Events
+    </a>
+    <span class="spacer"></span>
+    <a mat-button routerLink="/events">
+      <mat-icon>list</mat-icon>
+      All Events
+    </a>
+    <a mat-button routerLink="/add">
+      <mat-icon>add_circle</mat-icon>
+      Add Event
+    </a>
+  </mat-toolbar>
+
+  <!-- Main Content Area -->
+  <main class="main-content">
+    <router-outlet />
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <p>&copy; 2025 Campus Event Management System</p>
+  </footer>
+</div>

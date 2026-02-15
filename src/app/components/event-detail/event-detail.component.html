@@ -1,0 +1,43 @@
+<div class="event-detail-container">
+  @if (event) {
+    <mat-card class="detail-card">
+      <mat-card-header>
+        <mat-card-title>{{ event.title }}</mat-card-title>
+        <mat-card-subtitle>
+          {{ event.date }} at {{ event.time }}
+        </mat-card-subtitle>
+        <mat-chip class="category-chip">{{ event.category }}</mat-chip>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="detail-section">
+          <h3>
+            <mat-icon>description</mat-icon>
+            Description
+          </h3>
+          <p>{{ event.description }}</p>
+        </div>
+        <div class="detail-section">
+          <h3>
+            <mat-icon>location_on</mat-icon>
+            Location
+          </h3>
+          <p>{{ event.location }}</p>
+        </div>
+      </mat-card-content>
+      <mat-card-actions>
+        <button mat-raised-button color="primary" [routerLink]="['/edit', event.id]">
+          <mat-icon>edit</mat-icon>
+          Edit Event
+        </button>
+        <button mat-stroked-button routerLink="/">
+          <mat-icon>arrow_back</mat-icon>
+          Back to List
+        </button>
+        <button mat-stroked-button color="warn" (click)="deleteEvent()">
+          <mat-icon>delete</mat-icon>
+          Delete
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  }
+</div>
